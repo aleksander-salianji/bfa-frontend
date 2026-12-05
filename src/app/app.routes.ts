@@ -24,6 +24,17 @@ export const routes: Routes = [
       },
 
       {
+        path: 'kompanite',
+        data: { roles: ['SUPER_ADMIN'] },
+        loadComponent: () => import('./admin/companies/companies').then((m) => m.CompaniesPage),
+      },
+      {
+        path: 'kompanite/:id',
+        data: { roles: ['SUPER_ADMIN'] },
+        loadComponent: () =>
+          import('./admin/companies/company-detail').then((m) => m.CompanyDetailPage),
+      },
+      {
         path: 'lokacionet',
         data: { roles: ['SUPER_ADMIN'] },
         loadComponent: () => import('./admin/locations/locations').then((m) => m.LocationsPage),

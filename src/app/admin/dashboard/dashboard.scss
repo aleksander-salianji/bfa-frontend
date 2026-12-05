@@ -1,6 +1,0 @@
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 28px; }
-.stat { background: #fff; border: 1px solid #e2e4e8; border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; text-decoration: none; }
-a.stat:hover { border-color: #18202e; }
-.n { font-size: 32px; font-weight: 700; }
-.l { color: #6a7280; font-size: 14px; }
-.error { color: #b3262e; }

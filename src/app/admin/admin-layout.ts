@@ -20,13 +20,13 @@ const ALL: Role[] = ['SUPER_ADMIN', 'MANAGER', 'OPERATOR'];
 
 const MENU: MenuSection[] = [
   {
-    items: [{ label: 'Përmbledhja', link: '/admin', exact: true, roles: ALL }],
-  },
-  {
-    title: 'Platforma',
     items: [
+      { label: 'Dashboard', link: '/admin', exact: true, roles: ALL },
+      { label: 'Kompanitë', link: '/admin/kompanite', roles: ['SUPER_ADMIN'] },
       { label: 'Lokacionet', link: '/admin/lokacionet', roles: ['SUPER_ADMIN'] },
-      { label: 'Kompanitë', roles: ['SUPER_ADMIN'] },
+      { label: 'Çmimet', roles: ['SUPER_ADMIN'] },
+      { label: 'Log', roles: ['SUPER_ADMIN'] },
+      { label: 'Settings', roles: ['SUPER_ADMIN'] },
     ],
   },
   {
@@ -39,10 +39,9 @@ const MENU: MenuSection[] = [
   {
     title: 'Shitjet',
     items: [
-      { label: 'Produktet', link: '/admin/produktet', roles: ['SUPER_ADMIN'] },
       { label: 'Produktet', roles: ['MANAGER', 'OPERATOR'] },
-      { label: 'Porositë', roles: ALL },
-      { label: 'Klientët', roles: ['SUPER_ADMIN', 'MANAGER'] },
+      { label: 'Porositë', roles: ['MANAGER', 'OPERATOR'] },
+      { label: 'Klientët', roles: ['MANAGER'] },
     ],
   },
 ];

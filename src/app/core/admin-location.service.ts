@@ -7,11 +7,15 @@ export interface LocationItem {
   id: number;
   name: string;
   active: boolean;
+  latitude: number | null;
+  longitude: number | null;
 }
 
 export interface LocationRequest {
   name: string;
   active?: boolean;
+  latitude: number | null;
+  longitude: number | null;
 }
 
 @Injectable({ providedIn: 'root' })

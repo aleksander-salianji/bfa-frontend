@@ -9,10 +9,9 @@ import { AuthResponse, LoginRequest, Role, ROLE_LABELS, User } from './auth.mode
 
 const TOKEN_KEY = 'bfa.token';
 const USER_KEY = 'bfa.user';
-const MAX_TIMEOUT = 2_147_483_647; // kufiri i setTimeout (~24 ditë)
+const MAX_TIMEOUT = 2_147_483_647;
 const PANEL_ROLES: Role[] = ['SUPER_ADMIN', 'MANAGER', 'OPERATOR'];
 
-// localStorage mund të mos jetë i disponueshëm (p.sh. dritare private)
 function readStorage(key: string): string | null {
   try {
     return localStorage.getItem(key);
@@ -26,7 +25,6 @@ function writeStorage(key: string, value: string | null): void {
     if (value === null) localStorage.removeItem(key);
     else localStorage.setItem(key, value);
   } catch {
-    // injoro
   }
 }
 
@@ -34,7 +32,6 @@ function isPanelUser(user: User | null | undefined): user is User {
   return !!user && PANEL_ROLES.includes(user.role);
 }
 
-// Koha e skadimit të JWT-së në ms, ose null
 function tokenExpiry(token: string): number | null {
   try {
     const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
@@ -91,17 +88,15 @@ export class AuthService {
     return u ? [u.firstName, u.lastName].filter(Boolean).join(' ') : '';
   });
 
-  // Të gjitha rolet hyjnë në të njëjtin panel; menuja ndryshon sipas rolit
   readonly panelUrl = computed(() => '/admin');
 
   constructor() {
     if (this._user()) {
       this.scheduleExpiry();
     } else if (readStorage(TOKEN_KEY) || readStorage(USER_KEY)) {
-      this.clearStorage(); // token i skaduar ose i pavlefshëm
+      this.clearStorage();
     }
 
-    // Login/logout në një tab tjetër → sinkronizo
     try {
       window.addEventListener('storage', (e) => {
         if (e.key === TOKEN_KEY || e.key === USER_KEY || e.key === null) {
@@ -111,7 +106,6 @@ export class AuthService {
         }
       });
     } catch {
-      // pa window (SSR)
     }
   }
 
@@ -135,13 +129,11 @@ export class AuthService {
     );
   }
 
-  // Thirret kur hapet aplikacioni: merr të dhënat e fundit nga serveri
   refreshCurrentUser(): void {
     if (!this.token) return;
     this.http.get<User>(`${API_URL}/auth/me`).subscribe({
       next: (user) => (isPanelUser(user) ? this.setUser(user) : this.logout()),
       error: () => {
-        // 401/403 trajtohen nga interceptor-i
       },
     });
   }
@@ -169,7 +161,6 @@ export class AuthService {
     writeStorage(USER_KEY, null);
   }
 
-  // Logout automatik kur skadon token-i
   private scheduleExpiry(): void {
     this.clearTimer();
     const t = readStorage(TOKEN_KEY);

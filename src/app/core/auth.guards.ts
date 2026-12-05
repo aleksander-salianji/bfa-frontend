@@ -4,9 +4,6 @@ import { CanActivateFn, Router } from '@angular/router';
 import { Role } from './auth.models';
 import { AuthService } from './auth.service';
 
-// Përdorimi te routes:
-//   { path: 'admin', canActivate: [authGuard], canActivateChild: [authGuard], ... }
-//   { path: 'kompanite', data: { roles: ['SUPER_ADMIN'] }, ... }
 export const authGuard: CanActivateFn = (route, state) => {
   const auth = inject(AuthService);
   const router = inject(Router);
@@ -22,7 +19,6 @@ export const authGuard: CanActivateFn = (route, state) => {
   return true;
 };
 
-// /hyr nuk hapet kur je i loguar
 export const guestGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
   return auth.isLoggedIn() ? inject(Router).parseUrl(auth.panelUrl()) : true;

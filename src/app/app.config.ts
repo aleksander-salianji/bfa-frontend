@@ -1,4 +1,4 @@
-﻿import {
+import {
   ApplicationConfig,
   inject,
   provideAppInitializer,

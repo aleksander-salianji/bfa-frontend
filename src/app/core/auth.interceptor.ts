@@ -17,9 +17,6 @@ function isLoginUrl(url: string): boolean {
   return url.split('?')[0].endsWith('/auth/login');
 }
 
-// Shton token-in JWT në çdo kërkesë drejt API-së.
-// 401 → sesioni mbaroi: dil dhe shko te login-i, duke ruajtur faqen.
-// 403 → i loguar, por pa leje: kthehu te paneli.
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const auth = inject(AuthService);
   const router = inject(Router);
@@ -35,7 +32,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         return throwError(() => err);
       }
 
-      // Vetëm 401-shi i parë vepron
       if (err.status === 401 && auth.isLoggedIn()) {
         const kthehu = router.url;
         auth.logout(false);

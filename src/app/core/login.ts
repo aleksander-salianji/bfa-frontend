@@ -140,7 +140,6 @@ export class LoginPage {
     return 'Hyrja dështoi. Provo përsëri.';
   }
 
-  // Vetëm adresa brenda aplikacionit, jo vetë login-i
   private safeReturnUrl(): string | null {
     const url = this.returnUrl;
     if (!url || !url.startsWith('/') || url.startsWith('//') || url.startsWith('/\\')) return null;

@@ -1,0 +1,27 @@
+<section class="home">
+  <h1>Veshjet tona</h1>
+
+  @if (loading()) {
+    <p class="info">Po ngarkohen produktet…</p>
+  } @else if (error()) {
+    <p class="info error">{{ error() }}</p>
+  } @else {
+    <div class="grid">
+      @for (p of products(); track p.id) {
+        <article class="card">
+          <div class="swatch" [style.background]="p.colorHex"></div>
+          <h2>{{ p.name }}</h2>
+          <p class="color">{{ p.colorName }} · {{ p.material }}</p>
+          <p class="price">
+            {{ price(p.price) }}
+            @if (p.oldPrice) {
+              <s>{{ price(p.oldPrice) }}</s>
+            }
+          </p>
+        </article>
+      } @empty {
+        <p class="info">Nuk ka ende produkte.</p>
+      }
+    </div>
+  }
+</section>

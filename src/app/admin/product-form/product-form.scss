@@ -1,0 +1,19 @@
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 28px; align-items: start; }
+fieldset { border: 1px solid #e2e4e8; border-radius: 8px; background: #fff; padding: 18px 20px 4px; margin: 0 0 20px; }
+legend { font-weight: 600; padding: 0 6px; }
+.row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+label { font-size: 14px; font-weight: 500; }
+input, select, textarea { font: inherit; font-size: 15px; padding: 9px 11px; border: 1px solid #d5d9df; border-radius: 6px; background: #fff; color: inherit; width: 100%; }
+input.ng-invalid.ng-touched { border-color: #b3262e; }
+.color { display: flex; gap: 8px; }
+.color input[type='color'] { width: 46px; flex: none; height: 41px; padding: 3px; }
+.hint { font-size: 13px; color: #6a7280; margin: 0; }
+.field-error { color: #b3262e; font-size: 13px; margin: 0; }
+.side { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 16px; background: #fff; border: 1px solid #e2e4e8; border-radius: 8px; padding: 18px; }
+.preview { width: 100%; aspect-ratio: 4 / 5; border-radius: 6px; border: 1px solid #e2e4e8; object-fit: cover; }
+.check { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: center; font-weight: 500; }
+.check input { width: auto; }
+.check small { grid-column: 2; color: #6a7280; font-weight: 400; font-size: 13px; }
+.side .btn { justify-content: center; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .side { position: static; } }

@@ -1,0 +1,103 @@
+<div class="page-head">
+  <h1>{{ isNew ? 'Produkt i ri' : 'Ndrysho produktin' }}</h1>
+  <a routerLink="/admin/produktet" class="btn">Kthehu te lista</a>
+</div>
+
+@if (loading()) {
+  <p class="muted">Po ngarkohet…</p>
+} @else {
+  <form [formGroup]="form" (ngSubmit)="save()" novalidate class="layout">
+    <div class="main">
+      <fieldset>
+        <legend>Të dhënat bazë</legend>
+        <div class="field">
+          <label for="name">Emri</label>
+          <input id="name" formControlName="name" placeholder="p.sh. Fustan liri Dhërmi">
+          @if (err('name'); as m) { <p class="field-error">{{ m }}</p> }
+        </div>
+        <div class="field">
+          <label for="description">Përshkrimi</label>
+          <textarea id="description" formControlName="description" rows="4"></textarea>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="category">Kategoria</label>
+            <select id="category" formControlName="category">
+              @for (c of categories; track c.id) { <option [value]="c.id">{{ c.name }}</option> }
+            </select>
+          </div>
+          <div class="field">
+            <label for="gender">Për</label>
+            <select id="gender" formControlName="gender">
+              @for (g of genders; track g.id) { <option [value]="g.id">{{ g.name }}</option> }
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Çmimi</legend>
+        <div class="row">
+          <div class="field">
+            <label for="price">Çmimi (Lekë)</label>
+            <input id="price" type="number" min="1" step="100" formControlName="price">
+            @if (err('price'); as m) { <p class="field-error">{{ m }}</p> }
+          </div>
+          <div class="field">
+            <label for="oldPrice">Çmimi para uljes (Lekë)</label>
+            <input id="oldPrice" type="number" min="1" step="100" formControlName="oldPrice">
+            <p class="hint">Lëre bosh nëse produkti nuk është në ulje.</p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Pamja</legend>
+        <div class="row">
+          <div class="field">
+            <label for="colorName">Emri i ngjyrës</label>
+            <input id="colorName" formControlName="colorName" placeholder="p.sh. Blu deti">
+          </div>
+          <div class="field">
+            <label for="colorHex">Ngjyra</label>
+            <div class="color">
+              <input type="color" formControlName="colorHex" aria-label="Zgjidh ngjyrën">
+              <input id="colorHex" formControlName="colorHex">
+            </div>
+            @if (err('colorHex'); as m) { <p class="field-error">{{ m }}</p> }
+          </div>
+          <div class="field">
+            <label for="material">Materiali</label>
+            <input id="material" formControlName="material" placeholder="p.sh. 100% li">
+          </div>
+        </div>
+        <div class="field">
+          <label for="imageUrl">Linku i fotos</label>
+          <input id="imageUrl" formControlName="imageUrl" placeholder="https://…">
+          <p class="hint">Opsionale. Pa foto, në dyqan shfaqet ngjyra e produktit.</p>
+          @if (err('imageUrl'); as m) { <p class="field-error">{{ m }}</p> }
+        </div>
+      </fieldset>
+    </div>
+
+    <aside class="side">
+      @if (form.controls.imageUrl.value) {
+        <img class="preview" [src]="form.controls.imageUrl.value" alt="Parapamja e fotos">
+      } @else {
+        <div class="preview" [style.background]="form.controls.colorHex.value"></div>
+      }
+      <label class="check">
+        <input type="checkbox" formControlName="active"> Në shitje
+        <small>Kur e heq, produkti fshihet nga dyqani por mbetet këtu.</small>
+      </label>
+      <label class="check">
+        <input type="checkbox" formControlName="featured"> E veçuar
+        <small>Shfaqet në krye të faqes kryesore.</small>
+      </label>
+      @if (serverError()) { <p class="field-error">{{ serverError() }}</p> }
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">
+        {{ saving() ? 'Po ruhet…' : (isNew ? 'Shto produktin' : 'Ruaj ndryshimet') }}
+      </button>
+    </aside>
+  </form>
+}

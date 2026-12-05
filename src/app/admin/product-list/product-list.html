@@ -1,0 +1,58 @@
+<div class="page-head">
+  <h1>Produktet</h1>
+  <a routerLink="/admin/produktet/i-ri" class="btn btn-primary">Shto produkt</a>
+</div>
+
+<div class="toolbar">
+  <input type="search" placeholder="Kërko sipas emrit…" aria-label="Kërko produkte" [value]="query()" (input)="query.set($any($event.target).value)">
+  <span class="muted">{{ filtered().length }} produkte</span>
+</div>
+
+@if (loading()) {
+  <p class="muted">Po ngarkohen produktet…</p>
+} @else if (error()) {
+  <p class="error">{{ error() }}</p>
+} @else {
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th><span class="sr-only">Ngjyra</span></th>
+          <th>Produkti</th>
+          <th>Kategoria</th>
+          <th>Për</th>
+          <th class="num">Çmimi</th>
+          <th>Statusi</th>
+          <th><span class="sr-only">Veprime</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of filtered(); track p.id) {
+          <tr>
+            <td><span class="swatch" [style.background]="p.colorHex"></span></td>
+            <td>
+              <a [routerLink]="['/admin/produktet', p.id]" class="name">{{ p.name }}</a>
+              <div class="muted small">{{ p.colorName }}</div>
+            </td>
+            <td>{{ categoryName(p.category) }}</td>
+            <td>{{ genderName(p.gender) }}</td>
+            <td class="num">
+              {{ p.price | lek }}
+              @if (p.oldPrice) { <div class="old">{{ p.oldPrice | lek }}</div> }
+            </td>
+            <td>
+              @if (p.active) { <span class="badge ok">Në shitje</span> } @else { <span class="badge off">E fshehur</span> }
+              @if (p.featured) { <span class="badge star">E veçuar</span> }
+            </td>
+            <td class="actions">
+              <a [routerLink]="['/admin/produktet', p.id]" class="btn">Ndrysho</a>
+              <button type="button" class="btn btn-danger" (click)="remove(p)" [disabled]="deletingId() === p.id">Fshi</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="7" class="empty">Asnjë produkt nuk përputhet me kërkimin.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
